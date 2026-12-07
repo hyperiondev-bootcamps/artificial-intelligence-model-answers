@@ -1,0 +1,2 @@
+# Structured Outputs & Function Calling
+Python 3.10+. Install with `python -m pip install -r requirements.txt` (use python3 on macOS/Linux if needed). Run `python structured_example.py` and `python loop_example.py` from this folder. No server, keys or external model required. mock_api.py is an in-process scripted simulator, not an HTTP server or actual constrained decoder. Do not modify supplied files for the assessment. Create assessment.py as instructed in the lesson. The only network access potentially needed is package installation.
