@@ -1,0 +1,13 @@
+Retrieval evaluation
+
+For 'VPN error E403', dense retrieval returns B, C, G. Hybrid retrieval returns G, B, C. G moves from third to first because BM25 recognises the exact error code and the pair scorer gives matching codes additional weight.
+
+For 'virtual private network and password reset', expanded_search returns D, A, E at k=3. D covers password reset, but neither A nor E covers VPN. The transformed VPN query does retrieve VPN candidates; however, the final scorer uses the original question, which contains no literal 'vpn'. Generic 'network' matches favour WiFi passages. At k=7 the order is D, A, E, C, F, B, G, so VPN evidence is present further down. Expansion alone does not guarantee coverage of every sub-query.
+
+For 'wireless internet', both original dense search and dense search using the hypothetical passage return A, E. HyDE does not improve the ranking in this example. Its hypothetical passage is a search aid, not verified evidence.
+
+Cache evaluation
+
+The initial password question misses and retrieves D. The paraphrased question hits at time 1. Changing scope or version, reaching time 60, or using the negated question produces a miss. Each boundary test starts with a fresh seeded cache. The negated question still retrieves D on a miss; this demonstrates a limitation of the extractive retrieval stage, not permission to perform an action.
+
+Lowering the threshold could allow less equivalent questions to reuse an answer. The supplied intent allowlist limits this risk, and the two eligible password phrasings have identical concept vectors, so lowering the threshold does not improve their hit rate.
